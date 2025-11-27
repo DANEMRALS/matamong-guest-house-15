@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Matamong Guest House — Welcome</title>
+  <meta name="description" content="Matamong Guest House — Comfort & warm hospitality in Maseru. Book rooms, view services, contact us." />
+  <style>
+    /* =========================
+       Reset & base
+       ========================= */
+    :root{
+      /* Color-wheel inspired palette (vibrant, complementary) */
+      --bg: #0f1724;
+      --card: #0b1220;
+      --muted: #bfc9d1;
+      --accent: #ff6b6b;    /* warm red/pink */
+      --accent-2: #ffd93d;  /* sunny yellow */
+      --accent-3: #6bcB77;  /* fresh green (used sparingly) */
+      --glass: rgba(255,255,255,0.04);
+      --radius: 14px;
+      --maxw: 1200px;
+      --ease: cubic-bezier(.22,.9,.32,1);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:
+        linear-gradient(180deg,
+          rgba(255,219,77,0.04) 0%,
+          rgba(96,163,188,0.03) 35%,
+          rgba(15,23,36,0.12) 100%),
+        linear-gradient(180deg,#061024 0%, #071728 55%, #04202a 100%);
+      color:#e6eef6;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      -webkit-tap-highlight-color:transparent;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;height:auto;display:block}
+
+    /* =========================
+       Layout
+       ========================= */
+    .container{max-width:var(--maxw);margin:0 auto;padding:28px}
+    header{
+      position:sticky;top:12px;z-index:40;backdrop-filter: blur(6px);
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px;padding:10px 18px;display:flex;align-items:center;gap:16px;
+      box-shadow:0 6px 20px rgba(2,6,23,0.6);
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:54px;height:54px;border-radius:10px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:grid;place-items:center;color:#052028;font-weight:700;font-size:18px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.45);
+    }
+    nav{margin-left:auto;display:flex;gap:8px;align-items:center}
+    .nav-link{
+      padding:8px 12px;border-radius:10px;font-weight:600;color:var(--muted);
+      transition:all .25s var(--ease);
+    }
+    .nav-link:hover{transform:translateY(-3px);color:#fff;box-shadow:0 6px 14px rgba(0,0,0,0.35)}
+    .cta{
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:#052028;padding:8px 14px;border-radius:10px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,0.35);
+    }
+
+    /* =========================
+       Hero hero + Slideshow
+       ========================= */
+    .hero{
+      margin:28px 0 14px;padding:36px;border-radius:18px;
+      background:
+        radial-gradient(1200px 400px at 10% 10%, rgba(123,201,173,0.06), transparent 8%),
+        linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;
+      box-shadow: 0 12px 40px rgba(4,6,12,0.55);
+      position:relative;
+      overflow:visible;
+    }
+
+    /* slideshow placed above hero content (full-width within container) */
+    .hero-slideshow{
+      position:relative;
+      width:100%;
+      height:320px;
+      border-radius:14px;
+      overflow:hidden;
+      margin:-120px 0 18px; /* pull it visually above hero for banner effect */
+      box-shadow:0 18px 60px rgba(2,6,23,0.5);
+      background:#071722;
+    }
+    .hero-slideshow img{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      opacity:0;
+      transform:scale(1.02);
+      transition:opacity 1s ease-in-out, transform 8s ease;
+    }
+    .hero-slideshow img.show{
+      opacity:1;
+      transform:scale(1);
+    }
+
+    .hero h1{font-size:clamp(28px,4.4vw,44px);margin:0 0 8px}
+    .eyebrow{color:var(--accent);font-weight:700;letter-spacing:0.6px;font-size:13px}
+    .hero p{color:var(--muted);margin:0 0 18px}
+    .search{
+      display:flex;gap:8px;background:var(--glass);padding:10px;border-radius:12px;align-items:center;
+    }
+    .search input{flex:1;background:transparent;border:0;color:inherit;padding:8px;font-size:15px;outline:none}
+    .pulsing{
+      width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);
+      animation:pulse 2.4s infinite;
+    }
+    @keyframes pulse{0%{transform:scale(.86);opacity:1}50%{transform:scale(1.18);opacity:.7}100%{transform:scale(.86);opacity:1}}
+
+    /* card grid */
+    .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:16px;border-radius:12px;box-shadow:0 8px 30px rgba(2,6,12,0.45)}
+    .card h3{margin:8px 0 6px}
+    .card p{color:var(--muted);margin:0;font-size:14px}
+
+    /* services */
+    .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:18px}
+    .service{
+      position:relative;border-radius:12px;overflow:hidden;padding:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.005));
+      min-height:160px;display:flex;flex-direction:column;justify-content:space-between;
+    }
+    .service .icon{font-size:28px;margin-bottom:10px}
+    .service h4{margin:0 0 6px}
+    .service p{color:var(--muted);margin:0}
+
+    /* gallery */
+    .gallery{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-radius:12px;overflow:hidden}
+    .gallery img{height:180px;object-fit:cover;filter:saturate(1.05) contrast(1.02)}
+
+    /* contact card */
+    .contact-card{display:grid;grid-template-columns:1fr;gap:12px;padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(0,0,0,0.16), rgba(0,0,0,0.06))}
+    label{font-size:13px;color:var(--muted);display:block;margin-bottom:6px}
+    input[type="text"],input[type="email"],textarea,select{
+      width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;outline:none;
+      resize:vertical;font-size:14px;
+    }
+    button.btn{
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#052028;border:0;padding:10px 14px;border-radius:10px;font-weight:700;
+      cursor:pointer;transition:transform .14s var(--ease);
+    }
+    button.btn:active{transform:translateY(1px)}
+
+    /* payment list */
+    .payments{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+    .payment-item{background:rgba(255,255,255,0.02);padding:8px;border-radius:8px;font-size:14px;color:var(--muted)}
+
+    /* footer */
+    footer{margin:28px 0 80px;color:var(--muted);font-size:14px;padding:18px;border-radius:10px}
+
+    /* small screens */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr; padding:20px}
+      nav{display:none}
+      header{padding:10px}
+      .container{padding:16px}
+      .hero-slideshow{height:220px;margin:-90px 0 14px}
+    }
+
+    /* page transitions and routing classes */
+    main > section{display:none;opacity:0;transform:translateY(12px);transition:all .45s var(--ease)}
+    main > section.active{display:block;opacity:1;transform:none}
+
+    /* little floating chat widget */
+    .chat-toggle{position:fixed;right:18px;bottom:18px;z-index:80}
+    .chat-button{width:56px;height:56px;border-radius:14px;background:linear-gradient(90deg,var(--accent),var(--accent-2));display:grid;place-items:center;font-weight:800;color:#052028;box-shadow:0 10px 30px rgba(0,0,0,0.45);cursor:pointer}
+    .chat-window{
+      position:fixed;right:18px;bottom:86px;width:320px;max-width:86vw;border-radius:12px;background:linear-gradient(180deg,#031922, #071b24);
+      box-shadow:0 18px 60px rgba(0,0,0,0.6);overflow:hidden;z-index:81;transform-origin:bottom right;
+    }
+    .chat-header{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,0.03);display:flex;gap:10px;align-items:center}
+    .chat-body{max-height:300px;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
+    .bubble{max-width:78%;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.03);align-self:flex-start}
+    .bubble.user{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#052028;align-self:flex-end}
+
+    /* accessibility helpers */
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    /* voice hint */
+    .voice-hint{font-size:12px;color:var(--muted);margin-left:6px}
+    /* subtle parallax background */
+    .parallax{
+      background-image:linear-gradient(120deg, rgba(255,255,255,0.02), rgba(255,255,255,0.0));
+      transform:translateZ(0);
+    }
+    /* dark mode toggle */
+    .tog{display:inline-flex;align-items:center;gap:8px;padding:6px;border-radius:10px;background:rgba(255,255,255,0.02)}
+  </style>
+</head>
+<body>
+  <div class="container" role="document">
+    <header role="banner" aria-label="Main header">
+      <div class="brand" onclick="navigateTo('home')" style="cursor:pointer">
+        <div class="logo" aria-hidden="true">MG</div>
+        <div>
+          <div style="font-weight:800">Matamong Guest House</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">Comfort • Warmth • Home</div>
+        </div>
+      </div>
+
+      <nav aria-label="Primary navigation">
+        <a class="nav-link" href="#home" onclick="navigateTo('home')">Home</a>
+        <a class="nav-link" href="#services" onclick="navigateTo('services')">Services</a>
+        <a class="nav-link" href="#contact" onclick="navigateTo('contact')">Contact</a>
+        <a class="nav-link cta" href="#book" onclick="navigateTo('contact')">Book Now</a>
+      </nav>
+
+      <div class="tog" role="toolbar" aria-label="Theme and voice">
+        <button id="dm" title="Toggle dark/light" onclick="toggleTheme()" aria-pressed="false" style="background:none;border:0;color:var(--muted);cursor:pointer">🌓</button>
+        <button id="voiceBtn" title="Voice navigation" onclick="startVoice()" aria-pressed="false" style="background:none;border:0;color:var(--muted);cursor:pointer">🎙️</button>
+      </div>
+    </header>
+
+    <!-- hero slideshow banner (rotates every 4s) -->
+    <div class="hero-slideshow" aria-hidden="false" aria-label="Main banner slideshow">
+      <img src="banner.JPEG" alt="Matamong banner" class="show" />
+      <img src="exterior.jpg" alt="Guesthouse exterior" />
+      <img src="room1.jpg" alt="Room preview" />
+    </div>
+
+    <!-- ===== MAIN CONTENT (sections used as pages) ===== -->
+    <main role="main" style="margin-top:18px">
+      <!-- HOME -->
+      <section id="home" class="active" aria-labelledby="home-title">
+        <div class="hero parallax" role="region" aria-label="Hero section">
+          <div>
+            <div class="eyebrow">Welcome to Matamong</div>
+            <h1 id="home-title">A warm stay in Maseru — where comfort meets Basotho hospitality</h1>
+            <p>Matamong Guest House offers clean modern rooms, hearty breakfast, and friendly service. Perfect for leisure and business travellers.</p>
+
+            <div class="search" role="search" aria-label="Search availability">
+              <div class="pulsing" aria-hidden="true"></div>
+              <input id="searchInput" placeholder="Search rooms, services (try: breakfast, shuttle, family room)" aria-label="Search rooms or services" />
+              <button class="cta" onclick="searchSite()">Search</button>
+            </div>
+
+            <div style="margin-top:18px" class="features" aria-hidden="false">
+              <div class="card">
+                <div style="font-size:12px;color:var(--muted)">ROOMS</div>
+                <h3>Comfort rooms & suites</h3>
+                <p>Cosy beds, free Wi-Fi, ensuite bathrooms and hot water. Family and twin rooms available.</p>
+              </div>
+              <div class="card">
+                <div style="font-size:12px;color:var(--muted)">BREAKFAST</div>
+                <h3>Hearty local breakfast</h3>
+                <p>Traditional and continental options served fresh every morning.</p>
+              </div>
+              <div class="card">
+                <div style="font-size:12px;color:var(--muted)">LOCATION</div>
+                <h3>Conveniently located</h3>
+                <p>Short drive to downtown Maseru and main business hubs.</p>
+              </div>
+            </div>
+          </div>
+
+          <aside style="padding:16px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));box-shadow:0 10px 30px rgba(0,0,0,0.4)">
+            <div style="display:flex;gap:12px;align-items:center">
+              <div style="width:86px;height:86px;border-radius:12px;background:linear-gradient(135deg,var(--accent-2),var(--accent));display:grid;place-items:center">
+                <strong style="color:#052028">24/7</strong>
+              </div>
+              <div>
+                <div style="font-weight:700">Instant Booking</div>
+                <div style="color:var(--muted);font-size:13px">Reserve your room in seconds</div>
+              </div>
+            </div>
+
+            <div style="margin-top:14px">
+              <div style="display:flex;gap:8px">
+                <button class="cta" onclick="navigateTo('contact')">Book a Room</button>
+                <button class="nav-link" onclick="toggleGallery()">View Photos</button>
+              </div>
+            </div>
+
+            <div id="mini-gallery" style="margin-top:14px;display:none">
+              <div class="gallery" aria-hidden="true">
+                <img loading="lazy" alt="Cozy double room" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='400'><rect width='100%' height='100%' fill='%230b1220'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='28' fill='%23e6eef6'>Matamong room</text></svg>"/>
+                <img loading="lazy" alt="Guest house garden" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='400'><rect width='100%' height='100%' fill='%230b1220'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='28' fill='%23e6eef6'>Garden</text></svg>"/>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div style="display:flex;gap:18px;margin-top:18px;flex-wrap:wrap">
+          <section style="flex:1;min-width:280px">
+            <h2 style="margin:0 0 10px">Why guests love us</h2>
+            <p style="color:var(--muted);margin-top:0">Local hospitality, clean rooms, punctual service and tasty breakfasts — we combine Basotho warmth with modern amenities.</p>
+
+            <div style="margin-top:12px" class="features" aria-hidden="false">
+              <div class="card"><h3>Friendly Staff</h3><p class="muted">Helpful 24/7 to assist with travel plans.</p></div>
+              <div class="card"><h3>Free Wi-Fi</h3><p class="muted">High-speed connection in public areas and rooms.</p></div>
+              <div class="card"><h3>Secure Parking</h3><p class="muted">Safe on-site parking for guests.</p></div>
+            </div>
+          </section>
+
+          <aside style="width:320px;min-width:260px">
+            <div class="card contact-card" aria-label="Quick contact">
+              <div style="font-weight:700">Quick Contact</div>
+              <div style="color:var(--muted);font-size:13px">Call or WhatsApp</div>
+              <div style="font-weight:800;font-size:18px;margin-top:6px">+266 59 580 533</div>
+              <div style="margin-top:8px">
+                <a class="nav-link" href="mailto:Thapelonamane231@gmail.com">Email us</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- SERVICES -->
+      <section id="services" aria-labelledby="services-title">
+        <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start">
+          <div style="flex:1;min-width:280px">
+            <h2 id="services-title">Our Services</h2>
+            <p style="color:var(--muted);margin-top:0">A selection designed to keep your stay simple and pleasant. Book extras when you reserve.</p>
+
+            <div class="services-grid">
+              <article class="service" aria-labelledby="svc1">
+                <div>
+                  <div class="icon">🛌</div>
+                  <h4 id="svc1">Room Booking</h4>
+                  <p>Single, double and family rooms with ensuite bathrooms and hot water.</p>
+                </div>
+                <div style="display:flex;gap:8px">
+                  <button class="nav-link" onclick="navigateTo('contact')">Reserve</button>
+                  <button class="nav-link" onclick="showFaq('rooms')">Details</button>
+                </div>
+              </article>
+
+              <article class="service" aria-labelledby="svc2">
+                <div>
+                  <div class="icon">🍳</div>
+                  <h4 id="svc2">Breakfast & Catering</h4>
+                  <p>Locally-sourced breakfasts and catering for small events.</p>
+                </div>
+                <div style="display:flex;gap:8px">
+                  <button class="nav-link" onclick="showFaq('food')">Menu</button>
+                </div>
+              </article>
+
+              <article class="service" aria-labelledby="svc3">
+                <div>
+                  <div class="icon">🚗</div>
+                  <h4 id="svc3">Airport Shuttle</h4>
+                  <p>Safe shuttle service on request (extra charge applies).</p>
+                </div>
+                <div style="display:flex;gap:8px">
+                  <button class="nav-link" onclick="navigateTo('contact')">Book shuttle</button>
+                </div>
+              </article>
+
+              <article class="service" aria-labelledby="svc4">
+                <div>
+                  <div class="icon">🧹</div>
+                  <h4 id="svc4">Daily Housekeeping</h4>
+                  <p>Discreet cleaning service to keep rooms fresh and tidy.</p>
+                </div>
+                <div style="display:flex;gap:8px">
+                  <button class="nav-link" onclick="showFaq('clean')">See policy</button>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <aside style="width:340px;min-width:260px">
+            <div class="card">
+              <h3>Special offers</h3>
+              <p style="color:var(--muted)">Weekly stays get a discount. Student & long-term rates available — ask at booking.</p>
+              <div style="margin-top:10px">
+                <button class="cta" onclick="navigateTo('contact')">Check availability</button>
+              </div>
+            </div>
+
+            <div class="card" style="margin-top:12px">
+              <h3>Guest reviews</h3>
+              <p style="color:var(--muted)"><strong>4.7/5</strong> — "Lovely stay. Very helpful staff." — Lerato</p>
+            </div>
+          </aside>
+        </div>
+
+        <div style="margin-top:18px">
+          <h3>Photo Gallery</h3>
+          <div style="margin-top:8px" class="gallery" aria-hidden="false">
+            <img loading="lazy" alt="guest" src="guest.jpg"/>
+            <img loading="lazy" alt="Dining area" src="garden.jpg"/>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" aria-labelledby="contact-title">
+        <div style="display:flex;gap:18px;flex-wrap:wrap">
+          <div style="flex:1;min-width:300px">
+            <h2 id="contact-title">Contact & Booking</h2>
+            <p style="color:var(--muted);margin-top:0">Send a message or call us. You can also use the quick booking form below.</p>
+
+            <form id="contactForm" class="contact-card" onsubmit="submitForm(event)" aria-label="Contact form">
+              <div>
+                <label for="name">Name</label>
+                <input id="name" type="text" required placeholder="Your full name" aria-required="true"/>
+              </div>
+              <div>
+                <label for="email">Email</label>
+                <input id="email" type="email" required placeholder="name@example.com" aria-required="true" value="Thapelonamane231@gmail.com"/>
+              </div>
+              <div>
+                <label for="service">Service interested in</label>
+                <select id="service" aria-label="Select service">
+                  <option>Room booking</option>
+                  <option>Shuttle</option>
+                  <option>Event catering</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div>
+                <label for="message">Message</label>
+                <textarea id="message" rows="4" placeholder="Tell us dates, guest count, or questions"></textarea>
+              </div>
+
+              <!-- Payment method selection (includes Mpesa & Ecocash merchants) -->
+              <div>
+                <label for="paymentMethod">Preferred payment method</label>
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <label class="payment-item"><input type="radio" name="payment" value="cash" checked /> Pay on arrival (cash/card)</label>
+                  <label class="payment-item"><input type="radio" name="payment" value="card" /> Card (Visa/Mastercard)</label>
+                  <label class="payment-item"><input type="radio" name="payment" value="mpesa" /> Mpesa — Merchant: <strong>59580533</strong></label>
+                  <label class="payment-item"><input type="radio" name="payment" value="ecocash" /> Ecocash — Merchant: <strong>62632430</strong></label>
+                  <label class="payment-item"><input type="radio" name="payment" value="bank" /> Bank transfer</label>
+                  <label class="payment-item"><input type="radio" name="payment" value="other" /> Other / Mobile money</label>
+                </div>
+                <div style="color:var(--muted);font-size:13px;margin-top:6px">Selecting Mpesa or Ecocash means payment goes to the merchant number shown. Confirm payment after booking.</div>
+              </div>
+
+              <div style="display:flex;gap:8px;align-items:center;margin-top:8px">
+                <button class="btn" type="submit">Send message</button>
+                <button type="button" class="nav-link" onclick="mailtoContact()">Email</button>
+                <div style="margin-left:auto;color:var(--muted);font-size:12px">Response in 24–48 hours</div>
+              </div>
+            </form>
+          </div>
+
+          <aside style="width:360px;min-width:260px">
+            <div class="card">
+              <h3>Visit us</h3>
+              <div style="color:var(--muted)">Ha Thetsane Lekhalong, Maseru 100, Lesotho</div>
+              <div style="font-weight:800;margin-top:8px">Phone: +266 59 580 533</div>
+              <div style="margin-top:10px">
+                <iframe title="Map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d0" style="width:100%;height:200px;border:0;border-radius:8px" aria-hidden="true"></iframe>
+              </div>
+            </div>
+
+            <div class="card" style="margin-top:12px">
+              <h3>Payment methods</h3>
+              <div class="payments">
+                <div class="payment-item">Cash / Card — pay at reception</div>
+                <div class="payment-item">Mpesa — Merchant number: <strong>59580533</strong></div>
+                <div class="payment-item">Ecocash — Merchant number: <strong>62632430</strong></div>
+                <div class="payment-item">Visa / Mastercard (online or on-site)</div>
+                <div class="payment-item">Bank transfer — ask for account details</div>
+              </div>
+            </div>
+
+            <div class="card" style="margin-top:12px">
+              <h3>Policies</h3>
+              <p style="color:var(--muted)">Check-in: 14:00 • Check-out: 11:00. Cancellation: 48 hours notice preferred.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer role="contentinfo">
+      <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+        <div>© <strong>Matamong Guest House</strong> — Built with care</div>
+        <div style="margin-left:auto;color:var(--muted)">Follow us: <span style="margin-left:8px">Facebook • Instagram • WhatsApp</span></div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Chat widget -->
+  <div class="chat-toggle" aria-hidden="false">
+    <div id="chatBtn" class="chat-button" title="Chat with Matamong" onclick="toggleChat()">💬</div>
+  </div>
+  <div id="chatWindow" class="chat-window" style="display:none" role="dialog" aria-label="Guest helper">
+    <div class="chat-header">
+      <div style="font-weight:800">Matamong Helper</div>
+      <div style="margin-left:auto;color:var(--muted);font-size:13px">AI-style replies</div>
+    </div>
+    <div id="chatBody" class="chat-body" role="log" aria-live="polite">
+      <div class="bubble">Hi! Ask about rooms, breakfast, or booking. Try "book a room for 2 on June 10".</div>
+    </div>
+    <div style="display:flex;padding:10px;gap:8px;border-top:1px solid rgba(255,255,255,0.03)">
+      <input id="chatInput" aria-label="Type message" style="flex:1;padding:8px;border-radius:8px;border:0;background:transparent;color:inherit" placeholder="Type a question..." />
+      <button class="btn" onclick="sendChat()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    /* =========================
+       Simple client-side routing
+       ========================= */
+    function navigateTo(id){
+      // hide any open gallery/mini things
+      document.querySelectorAll('main > section').forEach(s => {
+        s.classList.remove('active');
+      });
+      const el = document.getElementById(id);
+      if(el) {
+        el.classList.add('active');
+        window.location.hash = id;
+        el.scrollIntoView({behavior:'smooth', block:'start'});
+      }
+    }
+
+    // init routing from hash
+    if(location.hash) {
+      const h = location.hash.replace('#','');
+      setTimeout(()=>navigateTo(h),120);
+    }
+
+    /* ================
+       Simple search
+       ================ */
+    function searchSite(){
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      if(!q) { alert('Try searching: "breakfast", "shuttle", "rooms"'); return; }
+      if(q.includes('breakfast') || q.includes('food')) navigateTo('services'), showFaq('food');
+      else if(q.includes('shuttle')||q.includes('airport')) navigateTo('services'), showFaq('shuttle');
+      else if(q.includes('room')||q.includes('book')) navigateTo('contact');
+      else alert('No direct match found — try "breakfast", "room", or "shuttle".');
+    }
+
+    function showFaq(topic){
+      alert('This demo shows extra details for: ' + topic + '. Replace with a modal or expand in your final site.');
+    }
+
+    // mini gallery toggle
+    function toggleGallery(){
+      const g = document.getElementById('mini-gallery');
+      g.style.display = (g.style.display === 'none' || g.style.display === '') ? 'block' : 'none';
+    }
+
+    // mailto helper
+    function mailtoContact(){
+      window.location.href = 'mailto:Thapelonamane231@gmail.com?subject=Booking%20inquiry';
+    }
+
+    // contact form (demo — replace with real backend for production)
+    function submitForm(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const service = document.getElementById('service').value;
+      const msg = document.getElementById('message').value;
+      // collect payment choice (demo)
+      const payment = (document.querySelector('input[name=\"payment\"]:checked') || {}).value || 'cash';
+      // simple client-side validation (already required)
+      alert('Thank you, ' + name + '! Your request for \"' + service + '\" was captured. Preferred payment: ' + payment + '. We will reply to ' + email + '. (Demo mode)');
+      // reset form for demo
+      document.getElementById('contactForm').reset();
+      // set default email back
+      document.getElementById('email').value = 'Thapelonamane231@gmail.com';
+    }
+
+    /* =========================
+       Chat widget (lightweight demo)
+       ========================= */
+    let chatOpen = false;
+    function toggleChat(){
+      chatOpen = !chatOpen;
+      document.getElementById('chatWindow').style.display = chatOpen ? 'block' : 'none';
+    }
+    function sendChat(){
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if(!text) return;
+      const body = document.getElementById('chatBody');
+      const userBubble = document.createElement('div');
+      userBubble.className = 'bubble user';
+      userBubble.textContent = text;
+      body.appendChild(userBubble);
+      input.value = '';
+      body.scrollTop = body.scrollHeight;
+      setTimeout(()=>{
+        const reply = document.createElement('div');
+        reply.className = 'bubble';
+        reply.textContent = generateReply(text);
+        body.appendChild(reply);
+        body.scrollTop = body.scrollHeight;
+      }, 700 + Math.random() * 800);
+    }
+    function generateReply(text){
+      const l = text.toLowerCase();
+      if(l.includes('price')||l.includes('cost')||l.includes('how much')) return 'Rooms start from M120 per night. Exact rate depends on room type and season.';
+      if(l.includes('breakfast')||l.includes('food')) return 'Breakfast: local and continental options available. Add M25 per person if not included.';
+      if(l.includes('book')||l.includes('reserve')) return 'To reserve, tell me the dates and number of guests — or use the Book Now button to send a request.';
+      if(l.includes('shuttle')||l.includes('airport')) return 'Airport shuttle available on request — we can arrange pickup for an additional fee.';
+      return "Sorry, I don't have that exact info in demo mode. Please contact us: +266 59 580 533 or use the form.";
+    }
+
+    /* =========================
+       Voice navigation (experimental)
+       ========================= */
+    const voiceBtn = document.getElementById('voiceBtn');
+    let recognition;
+    function startVoice(){
+      if(!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)){
+        alert('Voice navigation is not supported in this browser. Use Chrome or Edge on desktop/mobile for best support.');
+        return;
+      }
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if(!recognition){
+        recognition = new SpeechRecognition();
+        recognition.lang = 'en-GB';
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 1;
+        recognition.onresult = (e) => {
+          const spoken = e.results[0][0].transcript.toLowerCase();
+          // simple commands
+          if(spoken.includes('home')) navigateTo('home');
+          else if(spoken.includes('services')) navigateTo('services');
+          else if(spoken.includes('contact')||spoken.includes('book')) navigateTo('contact');
+          else alert('Heard: \"'+spoken+'\". Try saying \"go to services\" or \"open contact\".');
+        };
+        recognition.onerror = (err) => alert('Voice error: ' + err.error);
+      }
+      recognition.start();
+    }
+
+    /* =========================
+       Theme toggle (demo toggles CSS variables)
+       ========================= */
+    function toggleTheme(){
+      const r = document.documentElement;
+      if(r.style.getPropertyValue('--bg') === ''){
+        // set demo light theme variables
+        r.style.setProperty('--bg','#f6f8fb');
+        r.style.setProperty('--card','#ffffff');
+        r.style.setProperty('--muted','#5b6b79');
+        r.style.setProperty('--accent','#f6b042');
+        r.style.setProperty('--accent-2','#66c9b9');
+        document.body.style.background = 'linear-gradient(180deg,#f8fafc,#eef6f9)';
+      } else {
+        r.style.removeProperty('--bg');r.style.removeProperty('--card');r.style.removeProperty('--muted');r.style.removeProperty('--accent');r.style.removeProperty('--accent-2');
+        document.body.style.background='linear-gradient(180deg,#061024 0%, #071728 55%, #04202a 100%)';
+      }
+    }
+
+    /* =========================
+       Slideshow functionality (main banner) - rotates every 4 seconds
+       ========================= */
+    (function initSlideshow(){
+      const slides = document.querySelectorAll('.hero-slideshow img');
+      if(!slides || slides.length === 0) return;
+      let idx = 0;
+      // ensure the first slide has class show
+      slides.forEach((s,i)=> s.classList.toggle('show', i===0));
+      setInterval(() => {
+        slides[idx].classList.remove('show');
+        idx = (idx + 1) % slides.length;
+        slides[idx].classList.add('show');
+      }, 4000); // 4000ms = 4s
+    })();
+
+    /* =========================
+       Small accessibility tweak: focus visible outlines
+       ========================= */
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'Tab') document.body.classList.add('show-focus');
+    });
+
+    /* ensure initial accessible state */
+    document.querySelectorAll('a,button,input,select,textarea').forEach(i => i.setAttribute('tabindex','0'));
+  </script>
+</body>
+</html>
